@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    section {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    img {
+      width: 200px;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!--EJERCICIO 1-->
+  <h2>Ejercicio 1: Cambiar el texto de un encabezado</h2>
+  <h1 id="titulo">Página original</h1>
+  <button onclick="cambiarTexto()">Cambiar texto</button>
+
+  <script>
+    function cambiarTexto() {
+      const titulo = document.getElementById("titulo");
+      titulo.innerText = "¡Welcome tu the passino coco!";
+    }
+  </script>
+
+  <hr>
+
+  <!--EJERCICIO 2-->
+  <h2>Ejercicio 2: Cambiar el color de los parrafos</h2>
+  <p class="nota">Este es el primer párrafo.</p>
+  <p class="nota">Este es el segundo párrafo.</p>
+  <p class="nota">Este es el tercer párrafo.</p>
+  <button onclick="cambiarColor()">Cambiar color de texto</button>
+
+  <script>
+    function cambiarColor() {
+      const notas = document.getElementsByClassName("nota");
+      for (let i = 0; i < notas.length; i++) {
+        notas[i].style.color = "blue";
+      }
+    }
+  </script>
+
+  <hr>
+
+  <!-- EJERCICIO 3 -->
+  <h2>Ejercicio 3: Mostrar y ocultar una imagen</h2>
+  <button onclick="mostrarOcultar()">Mostrar / Ocultar imagen</button>
+  <img id="imagen" src="Images/mustang-gtd.jpeg" alt="Carro mustang">
+
+  <script>
+    function mostrarOcultar() {
+      const img = document.querySelector("#imagen");
+      if (img.style.display === "none") {
+        img.style.display = "block";
+      } else {
+        img.style.display = "none";
+      }
+    }
+  </script>
+
+  <hr>
+
+  <!-- EJERCICIO 4 -->
+  <h2>Ejercicio 4: Cambiar el fondo de varias secciones</h2>
+  <section>Sección 1</section>
+  <section>Sección 2</section>
+  <section>Sección 3</section>
+  <button onclick="cambiarFondo()">Cambiar color de fondo</button>
+
+  <script>
+    function cambiarFondo() {
+      const secciones = document.querySelectorAll("section");
+      secciones.forEach(sec => {
+     sec.style.backgroundColor = "#1c1c1c"; 
+      });
+    }
+  </script>
+
+  <hr>
+
+  <!-- 🧩 EJERCICIO 5 -->
+  <h2>Ejercicio 5: Contador de clics</h2>
+  <button onclick="contarClics()">Haz clic</button>
+  <p id="contador">Número de clics: 0</p>
+
+  <script>
+    let contador = 0;
+    function contarClics() {
+      contador++;
+      document.getElementById("contador").innerText = "Número de clics: " + contador;
+    }
+  </script>
+
+</body>
+</html>
+
